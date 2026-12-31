@@ -3,6 +3,20 @@
 ## Overview
 Machine learning project to classify students' academic performance using logistic regression and provide personalized learning recommendations.
 
+## Known Issue: Data Leakage
+The 90.4% accuracy below does **not** show real predictive power. The model inputs include `Total_Score`, and the grade is assigned directly from that score. The other score columns nearly rebuild it.
+
+Same model and train/test split, with different inputs:
+
+| Input | Accuracy |
+|---|---|
+| All columns | about 90% |
+| Without `Total_Score` | about 90% |
+| Without any score columns | about 16% |
+| Baseline: always predict "C" | about 46% |
+
+The notebooks and saved model have not been corrected yet.
+
 ## Execution Status
 Full pipeline successfully executed with results:
 - **preprocessing.ipynb** - Data cleaned and processed
@@ -22,7 +36,7 @@ Full pipeline successfully executed with results:
 
 ## Model Performance
 
-### Accuracy: 90.4%
+### Accuracy: 90.4% (affected by data leakage, see above)
 
 ### Classification Report:
 ```
@@ -124,7 +138,7 @@ jupyter nbconvert --to notebook --execute scripts/recommender.ipynb
 
 ## Features Used by Model
 
-10 input features:
+The model uses every column left after preprocessing, including age and the midterm, final, assignment, quiz, participation, project and total scores. Other inputs:
 1. **Gender** - Student gender
 2. **Department** - Academic department
 3. **Attendance (%)** - Class attendance percentage
@@ -195,4 +209,4 @@ Khanifan (@Lucafivan)
 
 ---
 
-**Project Status**: ✅ Fully Executed and Production Ready
+**Project Status**: Learning project, not production ready (data leakage not yet fixed)
